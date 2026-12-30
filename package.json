@@ -1,0 +1,18 @@
+
+{
+  "name": "projeto-playwright-bdd",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "bddgen": "bddgen",
+    "test:bdd": "bddgen && playwright test",
+    "test:bdd:chromium": "bddgen && playwright test --project=chromium",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "^5.9.3"
+  }
+}

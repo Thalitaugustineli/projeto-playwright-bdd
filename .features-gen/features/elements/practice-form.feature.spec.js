@@ -1,0 +1,76 @@
+// Generated from: features\elements\practice-form.feature
+import { test } from "playwright-bdd";
+
+test.describe('Validar preenchimento do formulário Practice Form', () => {
+
+  test.beforeEach('Contexto', async ({ Given, page }, testInfo) => { if (testInfo.error) return;
+    await Given('que acesso a página Practice Form', null, { page }); 
+  });
+  
+  test('Enviar formulário com todos os dados válidos', async ({ When, Then, And, page }) => { 
+    await When('informo nome "Ana", sobrenome "Silva", e-mail "ana.silva@example.com", gênero "Male" e celular "1234567890"', null, { page }); 
+    await And('informo endereço "Rua das Flores"', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação é apresentado', null, { page }); 
+    await And('são exibidos nome "Ana", sobrenome "Silva", e-mail "ana.silva@example.com", gênero "Male" e celular "1234567890"', null, { page }); 
+    await And('é exibido o endereço "Rua das Flores"', null, { page }); 
+  });
+
+  test('Impedir envio quando os campos obrigatórios estão vazios', async ({ When, Then, And, page }) => { 
+    await When('não informo os campos obrigatórios', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação não é apresentado', null, { page }); 
+  });
+
+  test('Impedir envio quando o e-mail possui formato inválido', async ({ When, Then, And, page }) => { 
+    await When('informo nome "Ana", sobrenome "Silva", e-mail "email-invalido", gênero "Female" e celular "1234567890"', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação não é apresentado', null, { page }); 
+  });
+
+  test('Permitir envio quando o e-mail está vazio', async ({ When, Then, And, page }) => { 
+    await When('informo nome "Ana", sobrenome "Silva", e-mail "", gênero "Other" e celular "1234567890"', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação é apresentado', null, { page }); 
+  });
+
+  test('Impedir envio quando o celular possui menos de 10 dígitos', async ({ When, Then, And, page }) => { 
+    await When('informo nome "Ana", sobrenome "Silva", e-mail "ana.silva@example.com", gênero "Male" e celular "123"', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação não é apresentado', null, { page }); 
+  });
+
+  test('Permitir envio quando o celular possui mais de 10 dígitos', async ({ When, Then, And, page }) => { 
+    await When('informo nome "Ana", sobrenome "Silva", e-mail "ana.silva@example.com", gênero "Male" e celular "12345678901"', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação é apresentado', null, { page }); 
+  });
+
+  test('Enviar formulário mantendo campos opcionais vazios', async ({ When, Then, And, page }) => { 
+    await When('informo nome "Ana", sobrenome "Silva", e-mail "ana.silva@example.com", gênero "Male" e celular "1234567890"', null, { page }); 
+    await And('aciono o botão Submit', null, { page }); 
+    await Then('o modal de confirmação é apresentado', null, { page }); 
+    await And('os campos opcionais são exibidos vazios', null, { page }); 
+  });
+
+});
+
+// == technical section ==
+
+test.use({
+  $test: [({}, use) => use(test), { scope: 'test', box: true }],
+  $uri: [({}, use) => use('features\\elements\\practice-form.feature'), { scope: 'test', box: true }],
+  $bddFileData: [({}, use) => use(bddFileData), { scope: "test", box: true }],
+});
+
+const bddFileData = [ // bdd-data-start
+  {"pwTestLine":10,"pickleLine":11,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":11,"gherkinStepLine":12,"keywordType":"Action","textWithKeyword":"Quando informo nome \"Ana\", sobrenome \"Silva\", e-mail \"ana.silva@example.com\", gênero \"Male\" e celular \"1234567890\"","stepMatchArguments":[{"group":{"start":13,"value":"\"Ana\"","children":[{"start":14,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":30,"value":"\"Silva\"","children":[{"start":31,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":46,"value":"\"ana.silva@example.com\"","children":[{"start":47,"value":"ana.silva@example.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":78,"value":"\"Male\"","children":[{"start":79,"value":"Male","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":95,"value":"\"1234567890\"","children":[{"start":96,"value":"1234567890","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":12,"gherkinStepLine":13,"keywordType":"Action","textWithKeyword":"E informo endereço \"Rua das Flores\"","stepMatchArguments":[{"group":{"start":17,"value":"\"Rua das Flores\"","children":[{"start":18,"value":"Rua das Flores","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":13,"gherkinStepLine":14,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":14,"gherkinStepLine":15,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação é apresentado","stepMatchArguments":[]},{"pwStepLine":15,"gherkinStepLine":16,"keywordType":"Outcome","textWithKeyword":"E são exibidos nome \"Ana\", sobrenome \"Silva\", e-mail \"ana.silva@example.com\", gênero \"Male\" e celular \"1234567890\"","stepMatchArguments":[{"group":{"start":18,"value":"\"Ana\"","children":[{"start":19,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":35,"value":"\"Silva\"","children":[{"start":36,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":51,"value":"\"ana.silva@example.com\"","children":[{"start":52,"value":"ana.silva@example.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":83,"value":"\"Male\"","children":[{"start":84,"value":"Male","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":100,"value":"\"1234567890\"","children":[{"start":101,"value":"1234567890","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":16,"gherkinStepLine":17,"keywordType":"Outcome","textWithKeyword":"E é exibido o endereço \"Rua das Flores\"","stepMatchArguments":[{"group":{"start":21,"value":"\"Rua das Flores\"","children":[{"start":22,"value":"Rua das Flores","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":19,"pickleLine":19,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":20,"gherkinStepLine":20,"keywordType":"Action","textWithKeyword":"Quando não informo os campos obrigatórios","stepMatchArguments":[]},{"pwStepLine":21,"gherkinStepLine":21,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":22,"gherkinStepLine":22,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação não é apresentado","stepMatchArguments":[]}]},
+  {"pwTestLine":25,"pickleLine":24,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":26,"gherkinStepLine":25,"keywordType":"Action","textWithKeyword":"Quando informo nome \"Ana\", sobrenome \"Silva\", e-mail \"email-invalido\", gênero \"Female\" e celular \"1234567890\"","stepMatchArguments":[{"group":{"start":13,"value":"\"Ana\"","children":[{"start":14,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":30,"value":"\"Silva\"","children":[{"start":31,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":46,"value":"\"email-invalido\"","children":[{"start":47,"value":"email-invalido","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":71,"value":"\"Female\"","children":[{"start":72,"value":"Female","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":90,"value":"\"1234567890\"","children":[{"start":91,"value":"1234567890","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":27,"gherkinStepLine":26,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":28,"gherkinStepLine":27,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação não é apresentado","stepMatchArguments":[]}]},
+  {"pwTestLine":31,"pickleLine":29,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":32,"gherkinStepLine":30,"keywordType":"Action","textWithKeyword":"Quando informo nome \"Ana\", sobrenome \"Silva\", e-mail \"\", gênero \"Other\" e celular \"1234567890\"","stepMatchArguments":[{"group":{"start":13,"value":"\"Ana\"","children":[{"start":14,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":30,"value":"\"Silva\"","children":[{"start":31,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":46,"value":"\"\"","children":[{"start":47,"value":"","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":57,"value":"\"Other\"","children":[{"start":58,"value":"Other","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":75,"value":"\"1234567890\"","children":[{"start":76,"value":"1234567890","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":33,"gherkinStepLine":31,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":34,"gherkinStepLine":32,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação é apresentado","stepMatchArguments":[]}]},
+  {"pwTestLine":37,"pickleLine":34,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":38,"gherkinStepLine":35,"keywordType":"Action","textWithKeyword":"Quando informo nome \"Ana\", sobrenome \"Silva\", e-mail \"ana.silva@example.com\", gênero \"Male\" e celular \"123\"","stepMatchArguments":[{"group":{"start":13,"value":"\"Ana\"","children":[{"start":14,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":30,"value":"\"Silva\"","children":[{"start":31,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":46,"value":"\"ana.silva@example.com\"","children":[{"start":47,"value":"ana.silva@example.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":78,"value":"\"Male\"","children":[{"start":79,"value":"Male","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":95,"value":"\"123\"","children":[{"start":96,"value":"123","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":39,"gherkinStepLine":36,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":40,"gherkinStepLine":37,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação não é apresentado","stepMatchArguments":[]}]},
+  {"pwTestLine":43,"pickleLine":39,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":44,"gherkinStepLine":40,"keywordType":"Action","textWithKeyword":"Quando informo nome \"Ana\", sobrenome \"Silva\", e-mail \"ana.silva@example.com\", gênero \"Male\" e celular \"12345678901\"","stepMatchArguments":[{"group":{"start":13,"value":"\"Ana\"","children":[{"start":14,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":30,"value":"\"Silva\"","children":[{"start":31,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":46,"value":"\"ana.silva@example.com\"","children":[{"start":47,"value":"ana.silva@example.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":78,"value":"\"Male\"","children":[{"start":79,"value":"Male","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":95,"value":"\"12345678901\"","children":[{"start":96,"value":"12345678901","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":45,"gherkinStepLine":41,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":46,"gherkinStepLine":42,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação é apresentado","stepMatchArguments":[]}]},
+  {"pwTestLine":49,"pickleLine":44,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Dado que acesso a página Practice Form","isBg":true,"stepMatchArguments":[]},{"pwStepLine":50,"gherkinStepLine":45,"keywordType":"Action","textWithKeyword":"Quando informo nome \"Ana\", sobrenome \"Silva\", e-mail \"ana.silva@example.com\", gênero \"Male\" e celular \"1234567890\"","stepMatchArguments":[{"group":{"start":13,"value":"\"Ana\"","children":[{"start":14,"value":"Ana","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":30,"value":"\"Silva\"","children":[{"start":31,"value":"Silva","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":46,"value":"\"ana.silva@example.com\"","children":[{"start":47,"value":"ana.silva@example.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":78,"value":"\"Male\"","children":[{"start":79,"value":"Male","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":95,"value":"\"1234567890\"","children":[{"start":96,"value":"1234567890","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":51,"gherkinStepLine":46,"keywordType":"Action","textWithKeyword":"E aciono o botão Submit","stepMatchArguments":[]},{"pwStepLine":52,"gherkinStepLine":47,"keywordType":"Outcome","textWithKeyword":"Então o modal de confirmação é apresentado","stepMatchArguments":[]},{"pwStepLine":53,"gherkinStepLine":48,"keywordType":"Outcome","textWithKeyword":"E os campos opcionais são exibidos vazios","stepMatchArguments":[]}]},
+]; // bdd-data-end
+
+// Source hash: d29435a0
